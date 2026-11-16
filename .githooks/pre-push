@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Runs the local CI before every push. Install once with: pnpm hooks:install
+# Bypass in an emergency with: git push --no-verify
+exec "$(git rev-parse --show-toplevel)/scripts/check.sh"
