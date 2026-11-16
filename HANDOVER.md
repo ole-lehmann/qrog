@@ -159,7 +159,6 @@ node dist/adapters/mcp/server.js
 ## 6. Embedded Engines Overview
 All engines are vendored under `engines/` with zero VPS-specific symlinks:
 - `engines/feynman/`: Cloned from `companion-inc/feynman` (Pi-based multi-workflow research agent).
-- `engines/vane/`: Cloned from `ItzCrazyKns/Vane` (Perplexica AI answer engine).
 - `engines/web_acquisition/`: Extracted Crawl4AI, Trafilatura, and site-crawling client libraries.
 
 ---
