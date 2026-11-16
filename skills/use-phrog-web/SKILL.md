@@ -33,7 +33,7 @@ Escalate only when the lighter tool fails or returns incomplete content.
 | | `github_search` | Find repos. |
 | | `deepwiki_structure`, `deepwiki_ask`, `deepwiki_read` | Any question about how a repo works, its architecture, roles or components: call `deepwiki_structure` then `deepwiki_ask` before fetching a README or cloning. `deepwiki_read` only when full pages are needed (large output). Use `fetch` on the README only if DeepWiki says the repo is not indexed or errors. |
 | | `github_download`, `github_patch` | `github_download`: public repo source, keyless, when code must be read locally. `github_patch`: a PR diff, keyless. |
-| | `research` (mode web) | Short cited answer in seconds (Vane). |
+| | `research` (mode web) | Short cited answer in seconds. |
 | 2. Fetch | `fetch` | One URL to clean Markdown (plain, then headless JS, then TinyFish). |
 | | `web_crawl` | Up to 10 URLs; `actions` (click/type/scroll/wait) and `stealth` force the browser. |
 | | `web_map` | List a site's URLs, no content. |

@@ -83,7 +83,7 @@ curl -X POST http://127.0.0.1:8890/api/fetch \
 ```
 
 ### F. Quick Research (`POST /api/research` with `mode: "quick"`)
-Fast 3–5 second answer synthesis via Vane engine (`http://127.0.0.1:3000`). Supports `domain: "web"` or `domain: "academic"` (which queries arXiv/PubMed).
+Fast answer synthesis: our own search plus one LLM pass (no separate research service). Supports `domain: "web"` or `domain: "academic"` (which queries arXiv/PubMed).
 ```bash
 # Quick general synthesis:
 curl -X POST http://127.0.0.1:8890/api/research \

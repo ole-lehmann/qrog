@@ -145,7 +145,7 @@ class WebAgentClient:
 mcp = FastMCP(
     "web-agent",
     instructions=(
-        "Use research(question, mode='web') for a quick cited answer through the existing Vane backend. "
+        "Use research(question, mode='web') for a quick cited answer from the web agent. "
         "Use deep_research_start/status for long, staged Feynman research. The extract and social modes "
         "remain available through the web agent. For many known URLs with the same extraction per page, "
         "use parse_pages to batch the reads."
@@ -156,16 +156,12 @@ _client = WebAgentClient()
 
 @mcp.tool()
 async def research(question: str, mode: str = "web") -> dict[str, Any]:
-    """Answer a quick web question through Vane, or use the web agent's extract/social modes.
+    """Answer a quick web question, or use the web agent's extract/social modes.
 
-    mode: web (default, short cited answer through Vane) | extract (read URLs, return the requested
+    mode: web (default, short cited answer) | extract (read URLs, return the requested
     fields as JSON) | social (Reddit, Lemmy, Mastodon, YouTube). Use deep_research_start for a long report.
     """
-    if mode == "web":
-        from web_acquisition import vane
-
-        return await vane.research(question)
-    if mode not in {"extract", "social"}:
+    if mode not in {"web", "extract", "social"}:
         raise ValueError("mode must be web, extract, or social")
     from web_acquisition import deep_agent  # heavy imports only when used
 

@@ -7,7 +7,7 @@ A unified, agent-agnostic web intelligence and search hub with its own native HT
 1. **HTTP REST Endpoints**:
    - `GET /api/search?q=...&mode=quick|live|deep`: Fast SearXNG aggregation + TinyFish fallback.
    - `POST /api/fetch`: Clean Markdown page extraction (Trafilatura + TinyFish Fetch for bot-protected URLs).
-   - `POST /api/research`: Staged multi-hop research pipeline (Feynman & Vane engine).
+   - `POST /api/research`: Staged multi-hop research pipeline (Feynman engine).
 2. **Pluggable Agent Adapter**:
    - Universal tool definition / schema ready to plug into Hermes, DSH, Claude Code, or any external agent.
 3. **Dedicated Agent Browser (In-repo design)**:
