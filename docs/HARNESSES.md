@@ -5,7 +5,6 @@ needs **no token on loopback** (`POST /mcp` returns 200 unauthenticated), so wir
 
 | harness | how it reaches phrog-web | state |
 |---|---|---|
-| Hermes | native `web_search` / `web_extract` via the `web-phrog-web` backend plugin | wired (`web.search_backend=phrog-web`) |
 | Codex CLI | MCP streamable HTTP | `codex mcp add phrog-web --url http://127.0.0.1:8890/mcp` |
 | Claude Code | MCP http | `~/.claude.json` → `mcpServers.phrog-web` |
 | OpenCode | MCP http | `opencode.json` → `mcp.servers.web` (already present) |
@@ -14,9 +13,8 @@ needs **no token on loopback** (`POST /mcp` returns 200 unauthenticated), so wir
 
 ## Why MCP rather than a bespoke plugin per harness
 
-Hermes is the only harness that exposes a documented "web search provider plugin" seam, so it gets
-the native two-tool treatment (`web_search`, `web_extract`). Every other harness speaks MCP, so one
-endpoint serves them all and exposes the full 44-tool surface instead of a two-tool subset.
+Every harness speaks MCP, so one endpoint serves them all and exposes the full tool surface without
+a bespoke plugin per harness.
 
 ## Verification
 
@@ -35,7 +33,7 @@ $ curl -s -X POST http://127.0.0.1:8890/mcp -H 'Content-Type: application/json' 
 
 - Loopback-only and unauthenticated: anything on this box can call it. That is the deliberate
   single-owner trade-off, not an oversight — do not publish this port.
-- `platform_toolsets` and MCP config are read at session start. A running Hermes/Codex/Claude
+- `platform_toolsets` and MCP config are read at session start. A running Codex/Claude
   session does not gain the new tools until it is restarted.
 - Claude Code already routes `web` through the `:18936` gateway (token-gated). The new `phrog-web`
   entry is a direct path that does not depend on that gateway being up.

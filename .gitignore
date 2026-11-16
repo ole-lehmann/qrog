@@ -46,7 +46,6 @@ data/
 .opencode/
 .omp/
 .pi/
-.hermes/
 .dsh/
 .agents/
 config.json.bak-*

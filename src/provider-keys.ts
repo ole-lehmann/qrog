@@ -1,7 +1,7 @@
 /**
  * The hub's key registry.
  *
- * Purpose (owner, 2026-11-05): phrog-web is the one place API keys live. Callers — Hermes
+ * Purpose (owner, 2026-11-05): phrog-web is the one place API keys live. Callers — agent
  * profiles, dsh, the job crawler, ad-hoc curl — authenticate to phrog-web with its own token and
  * never hold upstream provider keys. Adding a provider key means one POST here, no restart, no
  * pasting the same secret into five configs.

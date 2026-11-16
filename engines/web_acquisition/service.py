@@ -48,7 +48,7 @@ class Settings:
     max_urls: int = int(os.getenv("WEB_MCP_MAX_URLS", "10"))
     max_markdown_chars: int = int(os.getenv("WEB_MCP_MAX_MARKDOWN_CHARS", "50000"))
     allow_private_urls: bool = os.getenv("ALLOW_PRIVATE_URLS", "0").lower() in {"1", "true", "yes"}
-    # Keep under the MCP client's tool timeout (Hermes docs use 120s).
+    # Keep under the MCP client's tool timeout (typically 120s).
     deep_search_budget_s: float = float(os.getenv("WEB_MCP_DEEP_SEARCH_BUDGET_S", "100"))
 
 

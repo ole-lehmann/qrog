@@ -1,6 +1,6 @@
 # The key hub
 
-phrog-web is the one place API keys live. Nothing downstream — Hermes profiles, dsh, the job
+phrog-web is the one place API keys live. Nothing downstream — agent profiles, dsh, the job
 crawler, ad-hoc curl — should ever hold an upstream provider key. They hold **phrog-web's own
 token** and call phrog-web.
 

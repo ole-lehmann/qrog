@@ -40,8 +40,8 @@ test('CJK is returned untouched', () => {
 });
 
 test('duplicate words collapse', () => {
-  const r = shapeQuery('hermes hermes agent agent memory memory architecture documentation');
-  assert.equal(r.primary.split(' ').filter((w) => w === 'hermes').length, 1);
+  const r = shapeQuery('phrog phrog agent agent memory memory architecture documentation');
+  assert.equal(r.primary.split(' ').filter((w) => w === 'phrog').length, 1);
 });
 
 test('variants never duplicate the primary or the raw query', () => {

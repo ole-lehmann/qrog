@@ -13,7 +13,7 @@ export interface DecideRequest {
 }
 
 /**
- * Record an agent's (Hermes's) judgement of a post, linked to the latest prediction shown for it.
+ * Record an agent's judgement of a post, linked to the latest prediction shown for it.
  * These rows are the agent's guesses, never the owner's taste: they must not be used as owner-preference labels or training data.
  * Owner reactions are a separate source of truth.
  */

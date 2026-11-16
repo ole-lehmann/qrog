@@ -39,10 +39,10 @@ function seed() {
   del.run('dlv_3', 'dsc_a', U('3'), 3, t, null); // returned, never shown
   del.run('dlv_old', 'dsc_b', U('5'), 1, t, '2026-10-20T10:05:00Z'); // outside the window
   const dec = d.prepare('INSERT INTO agent_decisions (id, item_id, client, decision, created_at, idempotency_key) VALUES (?, ?, ?, ?, ?, ?)');
-  dec.run('dcn_1', U('4'), 'hermes', 'send_to_owner', '2026-10-26T11:00:00Z', 'k1');
-  dec.run('dcn_2', U('4'), 'hermes', 'send_to_owner', '2026-10-26T11:30:00Z', 'k2');
-  dec.run('dcn_3', U('3'), 'hermes', 'not_interesting', '2026-10-26T11:00:00Z', 'k3');
-  dec.run('dcn_4', U('5'), 'hermes', 'send_to_owner', '2026-10-20T11:00:00Z', 'k4');
+  dec.run('dcn_1', U('4'), 'agent', 'send_to_owner', '2026-10-26T11:00:00Z', 'k1');
+  dec.run('dcn_2', U('4'), 'agent', 'send_to_owner', '2026-10-26T11:30:00Z', 'k2');
+  dec.run('dcn_3', U('3'), 'agent', 'not_interesting', '2026-10-26T11:00:00Z', 'k3');
+  dec.run('dcn_4', U('5'), 'agent', 'send_to_owner', '2026-10-20T11:00:00Z', 'k4');
 }
 
 test('personal_recent lists shown deliveries by run and send_to_owner posts, only inside the window', () => {

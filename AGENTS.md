@@ -44,7 +44,7 @@ node dist/adapters/mcp/server.js
   - `research.ts`: quick research (search + one LLM pass) + Feynman background dispatcher.
 - `src/wiki/`: Karpathy Agnostic LLM Wiki with `node:sqlite` vector search.
 - `src/adapters/mcp/`: Stdio MCP Server.
-- `src/adapters/schemas/`: Hermes / OpenAI function-calling JSON schemas.
+- `src/adapters/schemas/`: OpenAI function-calling JSON schemas.
 - `engines/`: Cloned upstream engines (Feynman, Web Acquisition, scraper MCPs).
 - `wiki/`: Default local Markdown vault.
 

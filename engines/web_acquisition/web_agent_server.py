@@ -1,7 +1,7 @@
-"""MCP bridge to the Hermes `webagent` profile A2A endpoint (Hermes VM, since 2026-10-05; was ZeroClaw).
+"""MCP bridge to the web agent's A2A endpoint.
 
-One tool, ``research(question)``: POST an A2A ``message/send`` to the agent that
-runs in the Hermes VM on phrogvps, so the searching, crawling and reading happen there and the
+One tool, ``research(question)``: POST an A2A ``message/send`` to the web agent service,
+so the searching, crawling and reading happen there and the
 caller only sees the answer. No ``contextId`` is ever sent, so each call is a
 fresh one-shot run: the agent has no memory of the previous question.
 """

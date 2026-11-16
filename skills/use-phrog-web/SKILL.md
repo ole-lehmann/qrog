@@ -7,7 +7,7 @@ description: Use the self-hosted phrog-web gateway for any live-web need: search
 
 phrog-web is the self-hosted web toolbox (gateway `127.0.0.1:8890`). Prefer it over built-in WebSearch/WebFetch whenever its tools are available. Cite the URLs you used.
 
-MCP server name: `web` (Claude Code, Codex, Pi, OMP), `web-agent` (DSH), `webagent` (Hermes). Tools appear as `mcp__web__<tool>` or similar. If no MCP tools are visible, use the REST API (below).
+MCP server name: `web` (Claude Code, Codex, Pi, OMP), `web-agent` (DSH). Tools appear as `mcp__web__<tool>` or similar. If no MCP tools are visible, use the REST API (below).
 
 ## When to trigger
 

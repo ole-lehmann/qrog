@@ -12,7 +12,7 @@
 1. **HTTP REST API** on `http://127.0.0.1:8890` (TinyFish-compatible contracts).
 2. **Streamable HTTP MCP** at `http://127.0.0.1:<port>/mcp` (stateless, one server per request; Claude Code `--transport http`). Tools come from `createMcpServer()` in `src/adapters/mcp/server.ts`.
 2b. **Stdio MCP Server** via `node dist/adapters/mcp/server.js` (for Claude Code, Codex, DSH, Cursor).
-3. **Hermes Tool Definitions** via `src/adapters/schemas/hermes-tools.json` (OpenAI function-calling format).
+3. **Function-calling schemas** via `src/adapters/schemas/tool-schemas.json` (OpenAI function-calling format).
 
 ---
 
@@ -164,7 +164,7 @@ All engines are vendored under `engines/` with zero VPS-specific symlinks:
 ---
 
 ## 7. Next Work (Phase 2)
-1. **Agent Browser Module (`src/browser/`)**: not started; the directory is a placeholder. Implement local cookie and `storageState.json` profile manager so external agents (Hermes / Playwright) can launch pre-authenticated browser sessions without Google accounts.
+1. **Agent Browser Module (`src/browser/`)**: not started; the directory is a placeholder. Implement local cookie and `storageState.json` profile manager so external agents (Playwright and others) can launch pre-authenticated browser sessions without Google accounts.
 
 The systemd service item that used to live here is done: `deploy/units/phrog-web.service` is installed at `~/.config/systemd/user/` and runs the gateway from this checkout.
 

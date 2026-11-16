@@ -30,7 +30,7 @@ The citations are the ranked search hits, which means quick-research quality is 
 pipeline the benchmark measures, instead of by a second retrieval stack nobody was tuning.
 
 Removed: container `vane`, image (8.33 GB), `mcp-http-vane.service` (nothing referenced `:8931`,
-checked in Hermes, Claude Code, Codex and OpenCode configs), `research.vane` config, and the vendored
+checked in the Claude Code, Codex and OpenCode configs), `research.vane` config, and the vendored
 `engines/vane` tree (37 MB, no code references). `~/projects/vane-mcp` was left untouched — that is a
 working copy, not part of this service.
 

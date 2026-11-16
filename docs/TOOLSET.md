@@ -6,7 +6,6 @@ Every capability, grouped. Three doors into the same service:
 |---|---|---|
 | **MCP** (`http://127.0.0.1:8890/mcp`) | 51 tools | any MCP client on loopback; **no token is required there**, so keep it bound to 127.0.0.1 |
 | **REST** (`http://127.0.0.1:8890/api/…`) | 60 routes | plain HTTP; no token on loopback |
-| **Hermes-native** | 2 tools | `web_search`, `web_extract` via the `web-phrog-web` backend plugin |
 
 `GET /api/cookbook` returns the capability index as JSON. `GET /openapi.json` is an OpenAPI 3.0.3 spec
 generated from the live router (59 paths / 64 operations at last count), and `GET /docs` is a
@@ -101,9 +100,3 @@ Routes: `GET /health` · `GET /api/cookbook` · `GET /openapi.json` · `GET /doc
 `GET /api/usage` separates **capability** failures from `/mcp` transport rejects (400/406/405 on a bad
 handshake). Counting them together reported a 46% error rate when the real one was 0.9% — a metric that
 flatters nothing and explains nothing is worse than no metric.
-
-## 12. Hermes-native — 2 tools
-
-`web_search(query, limit)` → `GET /api/search` · `web_extract(urls)` → `POST /api/scrape` with `profile: true`.
-
-Enabled with `hermes plugins enable web-phrog-web` plus `web.search_backend` / `web.extract_backend` = `phrog-web`. No token, no MCP.
