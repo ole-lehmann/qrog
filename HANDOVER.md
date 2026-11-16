@@ -154,6 +154,35 @@ pnpm dev         # Live reload via tsx watch
 node dist/adapters/mcp/server.js
 ```
 
+### Verification & CI (local, no hosted runner)
+GitHub-hosted Actions is not usable (billing), so CI is a script that runs on your machine. It is the whole pipeline: `scripts/check.sh`.
+
+```bash
+pnpm check           # full: typecheck, tests, python, json, hygiene
+pnpm check:fast      # same without the test suites
+pnpm hooks:install   # once per clone: runs `pnpm check` before every git push
+git push --no-verify # emergency bypass only
+```
+
+| Step | What it runs | Fails when |
+|---|---|---|
+| typecheck | `tsc --noEmit` | any type error |
+| python compile | `py_compile` on `engines/web_acquisition/*.py` and `engines/jev_run.py` | a syntax error |
+| json validity | `config.json`, `package.json`, `tsconfig.json`, `src/adapters/schemas/*.json` | invalid JSON |
+| hygiene | `git grep` for tokens, private keys, the private VPS hostname, `/home/<user>/` paths; tracked `.bak`/`.orig`/`.pyc`/`.env` files | any match (vendored engines, `bench/fixtures`, `docs/`, `deploy/` are excluded) |
+| unit tests | `pnpm test`: `tests/providers`, `tests/personalization`, `tests/wiki` (`*.test.ts`) | any failing test |
+| research tests | `tests/research/*.test.mjs` | any failing test, or **SKIPPED** (loudly) when `engines/feynman/dist` is not built |
+
+Things to know:
+- The hook is per clone: `core.hooksPath` is local git config, so a fresh clone must run `pnpm hooks:install`. Nothing enforces it server-side, so a push with `--no-verify` or from a machine without the hook is unchecked.
+- The research tests spawn the embedded Feynman engine and only run once `engines/feynman` is built. A "check passed" with a SKIPPED line means those were not exercised.
+- Add a check by adding a function and a `step "name" fn` line in `scripts/check.sh`; a failing step makes the script exit 1 and names it at the end.
+- Not covered: lint or format (no ESLint/Prettier config exists), the Fastify gateway at runtime, and any deployment. `/health` proves health only; see `CLAUDE.md` section 4 before claiming a deploy.
+
+Hosted alternatives, if a shared signal on PRs is wanted again (each needs an account or machine from the owner):
+1. **Self-hosted GitHub Actions runner** on the VPS: free, because billing applies only to GitHub-hosted runners. Register the runner, then add a workflow with `runs-on: self-hosted` that runs `bash scripts/check.sh`. Do not add the workflow before the runner exists; it would sit pending on every PR.
+2. **GitLab or Codeberg CI** on a mirror of the repo, running the same script.
+
 ---
 
 ## 6. Embedded Engines Overview
