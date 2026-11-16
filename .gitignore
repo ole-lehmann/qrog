@@ -48,4 +48,6 @@ data/
 .pi/
 .dsh/
 .agents/
+# upstream projects cloned for reading only, never part of the service
+references/
 config.json.bak-*
