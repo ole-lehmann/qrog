@@ -26,7 +26,7 @@ phrog-web  http://127.0.0.1:8890/mcp  -                     enabled  Unsupported
 $ curl -s -X POST http://127.0.0.1:8890/mcp -H 'Content-Type: application/json' \
     -H 'Accept: application/json, text/event-stream' \
     -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
--> 44 tools ("Auth: Unsupported" only means no OAuth flow, which is correct for loopback)
+-> 51 tools ("Auth: Unsupported" only means no OAuth flow, which is correct for loopback)
 ```
 
 ## Caveats

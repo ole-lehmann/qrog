@@ -4,7 +4,7 @@ A plain GET is much cheaper than a headless browser and is enough for most
 articles, docs, and every PDF (which Chromium treats as a download). Each
 connection - including every redirect hop - resolves the host once, rejects
 non-public addresses, and connects to exactly that IP, so DNS rebinding cannot
-steer a fetch to phrogvps's internal services. Through the egress proxy the
+steer a fetch to the host's internal services. Through the egress proxy the
 fetcher sends ``CONNECT <pinned-ip>:<port>``, never the hostname, and TLS still
 verifies the certificate against the real hostname.
 """
