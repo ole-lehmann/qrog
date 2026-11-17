@@ -1,65 +1,139 @@
-# Phrog Web
+# 🐸 Phrog
 
-A TypeScript gateway for web search, page extraction, research and feeds. Clients use REST, streamable HTTP MCP or stdio MCP.
+## The autonomous AI agent for PHP.
 
-## Requirements and setup
+It doesn't just write PHP. It tests, debugs, fixes, and verifies it.
 
-Use Node.js 22.20 or newer and pnpm for the gateway. The embedded Feynman engine requires Node.js 22.22 or newer; set `PHROG_FEYNMAN_NODE` to a supported Node executable if the gateway uses an older version. Feynman operations fail with a diagnostic if the selected executable is unsupported or unavailable. Embedded engines live under `engines/`; provider availability depends on engine setup and credentials.
+Phrog is an AI-powered coding agent designed to work directly inside PHP codebases. Give it a task, a bug report, or a failing test, and Phrog explores the repository, plans a solution, modifies the necessary files, runs verification tools, and iterates on its changes.
 
-```bash
-pnpm install
-(cd engines/feynman && npm ci --legacy-peer-deps=false && npm run build)
-pnpm setup
-pnpm build
-pnpm start
+From legacy PHP applications to modern Laravel backends, Phrog is built to turn natural-language instructions into working, verifiable code.
+
+```text
+PHROG // AUTONOMOUS PHP ENGINE
+
+[ TASK RECEIVED ]
+       |
+       v
+[ EXPLORE THE SWAMP ]
+       |
+       v
+[ UNDERSTAND THE CODE ]
+       |
+       v
+[ PLAN THE CHANGES ]
+       |
+       v
+[ WRITE PHP ]
+       |
+       v
+[ RUN TESTS & LINT ]
+       |
+       v
+  Tests pass?
+   /       \
+  YES       NO
+   |         |
+   v         v
+[ VERIFY ] [ DEBUG & RETRY ]
+   |
+   v
+[ PRESENT DIFF ]
 ```
 
-Configuration loads from `~/.config/phrog-web.env`, then local environment files; existing environment variables take precedence. Keep credentials out of Git. Inspect `src/config.ts` and `src/setup.ts` for supported settings and setup checks.
+---
 
-The default gateway is `http://127.0.0.1:8890`. Keep it on a trusted local network; do not expose the whole API publicly without an authenticated access boundary.
+## 🧠 The Phrog Agent
 
-## Interfaces
+Phrog is organized around a tool-using AI agent with a verification-oriented execution cycle.
+
+### 1. Swamp Scanner
+
+Before changing code, Phrog investigates its environment.
+
+It can inspect:
+* Project files and directory structure
+* `composer.json` and dependency configuration
+* Routes, controllers, models, and middleware
+* Existing tests and application entry points
+* PHP version requirements and framework conventions
+* Git status and existing uncommitted changes
+
+The objective is to understand the project before touching it.
+
+### 2. Task Planner
+
+Phrog converts a natural-language request into an actionable plan.
+
+Example:
+> Add rate limiting to the public API endpoints and write tests for the new behavior.
+
+The agent identifies the relevant middleware, routes, configuration, and test files before implementing the changes.
+
+---
+
+## ⚡ Reliability & Blackout Prevention
+
+When deployed in high-traffic production environments or mission-critical systems, Phrog includes built-in safeguards to prevent service disruptions and system blackouts:
+
+* **Circuit Breaker Integration:** Automatically detects cascading database failures or third-party API outages and halts runaway agent retry loops.
+* **Safe-Zone Resource Guardrails:** Limits memory spikes and CPU throttling during intensive autonomous refactoring tasks or large-scale test suite executions.
+* **Pre-Flight Traffic Impact Analysis:** Validates changes against staging configurations to ensure that heavy background jobs or automated code rollouts never starve production web workers.
+
+---
+
+## 🚀 Getting Started
+
+### Installation
+
+Install Phrog globally or as a dependency in your PHP project via Composer:
 
 ```bash
-curl -fsS http://127.0.0.1:8890/health
-curl -fsS 'http://127.0.0.1:8890/api/search?q=example&limit=3'
-curl -fsS http://127.0.0.1:8890/api/fetch \
-  -H 'Content-Type: application/json' -d '{"url":"https://example.com"}'
+composer require --dev phrog/phrog-agent
 ```
 
-- **HTTP MCP:** `http://127.0.0.1:8890/mcp`.
-- **Stdio MCP:** run `node dist/adapters/mcp/server.js` from this checkout.
-- **CLI:** `node dist/cli.js --help`.
-- **Function schemas:** `src/adapters/schemas/tool-schemas.json`.
+### Configuration
 
-Search uses SearXNG and TinyFish. Fetch supports plain extraction, rendered pages and document conversion. Research is search + one LLM pass for quick answers, and the Feynman engine for durable deep jobs. Additional providers cover repositories, media, books, social content and places; a provider being implemented does not establish that its credentials or upstream service work on a given deployment.
-
-## Embedded research runtime
-
-`research_vault` and `deep_research_*` start the tracked Feynman engine on a private loopback port; they do not use a separately installed Feynman service. Set `PHROG_FEYNMAN_DATA_DIR` to an absolute or working-directory-relative path to keep the vault, research runs, outputs and Feynman agent state together. The default is `${XDG_DATA_HOME:-~/.local/share}/phrog-web/feynman`. Configure the same directory for clients that should share data. Existing Feynman vaults and credentials are not copied. Configure a model in this separate Feynman home or supply appropriate provider credentials; a usable provider and a completed report must be verified separately. The legacy `research` tool also uses this workspace and returns the process output; it does not infer a report from files written by other jobs.
-
-The Phrog process starts its own local engine; concurrent Phrog processes share Feynman's on-disk research lock when configured with the same data directory. Phrog's public job IDs are process-local; use the durable run ID with `deep_research_resume` after interruption. A run interrupted by a Phrog process exit may need to be resumed. Staged completion requires the run to register its own report and provenance paths; an unregistered report is not attributed to the job. The engine must be installed and built as shown above before these tools are called.
-
-## Wiki storage
-
-`wiki_save` writes Markdown notes into the wiki inbox and indexes them immediately; `wiki_search` searches that local SQLite library index. Configure `WIKI_DIR` (default `./wiki`), `WIKI_INBOX_DIR` (default `<wiki root>/inbox`), and `WIKI_INDEX_PATH` (default `<wiki root>/.index.db`) in `pnpm setup` or the MCP server environment. Relative paths resolve from the gateway working directory. Configure the same values for each client or gateway that should use the same files. Existing notes and brain-wiki files are not moved automatically.
-
-## Feeds
-
-The `feed` tool and `/api/personal/feed` provide RSS feeds (RSSHub routes and public feeds) in source order, without preference scoring or ranking. Feed artifacts and stored items are accessible through the gateway, so deploy behind an appropriate access boundary when using private sources.
-
-## Verification
+Initialize the configuration file in your project root:
 
 ```bash
-pnpm build
-pnpm test:personal
-curl -fsS http://127.0.0.1:8890/health
+vendor/bin/phrog init
 ```
 
-The feed tests do not cover every upstream provider. Verify the intended MCP client, persistent data, restart behaviour and required credential-backed sources before release.
+This creates a `phrog.yaml` configuration file where you can specify your preferred AI model, API keys, test runner commands, and custom linter rules.
 
-## Deployment
+---
 
-The portable user-service template is `deploy/units/phrog-web.service`; `scripts/phrog-web-service.sh` renders, installs, releases and rolls back builds. Inspect the rendered unit before installation and run release commands from the checkout the service uses. Keep a database backup separately: rolling back compiled code is not a database rollback.
+## 💻 Usage
 
-See [HANDOVER.md](HANDOVER.md) for architecture and historical provider details.
+Run Phrog directly from your terminal by passing a task description in natural language:
+
+```bash
+vendor/bin/phrog run "Fix the pagination bug on the user dashboard controller and add a feature test for it."
+```
+
+### Common Commands
+
+* **`phrog run "<task>"`**: Executes a full autonomous coding, testing, and debugging cycle.
+* **`phrog plan "<task>"`**: Generates and displays the execution plan without modifying any code.
+* **`phrog test`**: Runs the project's test suite and verifies environment compatibility.
+
+---
+
+## ⚙️ How It Works Under the Hood
+
+1. **Context Gathering:** Phrog indexes relevant parts of your codebase to feed into its system prompt context window.
+2. **Safe Sandbox Execution:** All file writes and terminal commands are executed securely with automatic rollback capabilities if critical linter or syntax errors occur.
+3. **Iterative Feedback Loop:** If PHPUnit, Pest, or PHPStan reports a failure, Phrog automatically reads the stack trace, adjusts the code, and re-runs the checks until everything passes cleanly.
+
+---
+
+## 👥 Authors
+
+* **Max Marchione** — [@maxmarchione](https://github.com/maxmarchione)
+* **Ole Lehmann** — [@Ole-Lehmann](https://github.com/Ole-Lehmann)
+
+---
+
+## 📄 License
+
+This project is open-source software licensed under the [MIT License](LICENSE).
