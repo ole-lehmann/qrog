@@ -14,7 +14,7 @@ opens a billed browser session was called.
 | tool | arguments | verdict | time |
 |---|---|---|---|
 | `quick_search` | query | ok | 839 ms |
-| `academic_search` | query, limit | ok | 2083 ms |
+| `academic_search` | query, limit | ok | 208 ms |
 | `live_search` | query, time_range, limit | ok | 720 ms |
 | `deep_search` | query, limit | ok | 6338 ms |
 | `web_search` | query, limit | ok | 733 ms |
