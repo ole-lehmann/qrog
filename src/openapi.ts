@@ -3,8 +3,8 @@ import type { Capability } from './capabilities.js';
 export interface RegisteredRoute { method: string; url: string }
 
 const SERVICE_DESCRIPTION =
-  'Self-hosted search, fetch, scrape, browser, agent and research API. Three doors into one service: ' +
-  'REST here, MCP at /mcp, and a Hermes-native web_search/web_extract backend.';
+  'Self-hosted search, fetch, scrape, browser, agent and research API. Two doors into one service: ' +
+  'REST here and MCP at /mcp.';
 
 function tagFor(url: string): string {
   const parts = url.split('/').filter(Boolean);

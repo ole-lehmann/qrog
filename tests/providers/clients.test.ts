@@ -31,7 +31,7 @@ test('a created client resolves its own token and nothing else', () => {
 });
 
 test('the registry stores a hash, never the token', () => {
-  const { token } = createClient('hermes');
+  const { token } = createClient('agent');
   const raw = readFileSync(clientsPath(), 'utf8');
   assert.ok(!raw.includes(token));
   assert.match(raw, /[0-9a-f]{64}/);
@@ -82,8 +82,8 @@ test('token headers: bearer, bare, header, and an unexpanded variable', () => {
   assert.equal(tokenFromHeaders({ authorization: 'Bearer abc123' }), 'abc123');
   assert.equal(tokenFromHeaders({ authorization: 'abc123' }), 'abc123');
   assert.equal(tokenFromHeaders({ 'x-phrog-client': 'abc123' }), 'abc123');
-  // Hermes writes ${VAR} into its config; an unexpanded name must read as "no token", not as a bad one.
-  assert.equal(tokenFromHeaders({ authorization: 'Bearer ${HERMES_PHROG_WEB_AUTHORIZATION}' }), undefined);
+  // Clients write ${VAR} into their config; an unexpanded name must read as "no token", not as a bad one.
+  assert.equal(tokenFromHeaders({ authorization: 'Bearer ${PHROG_WEB_AUTHORIZATION}' }), undefined);
   assert.equal(tokenFromHeaders({}), undefined);
 });
 
@@ -106,6 +106,6 @@ test('a run record carries the client that made it, and none when there is no re
 test('an unreadable registry is treated as empty rather than crashing', () => {
   writeFileSync(clientsPath(), 'not json at all');
   assert.deepEqual(listClients(), []);
-  const { token } = createClient('hermes');
-  assert.equal(resolveToken(token), 'hermes');
+  const { token } = createClient('agent');
+  assert.equal(resolveToken(token), 'agent');
 });

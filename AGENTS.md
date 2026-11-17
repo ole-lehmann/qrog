@@ -29,7 +29,14 @@ npx tsx watch src/index.ts
 
 # Test MCP server directly over stdio
 node dist/adapters/mcp/server.js
+
+# Local CI (no hosted runner needed): typecheck, tests, python, json, hygiene
+pnpm check           # full
+pnpm check:fast      # skip tests
+pnpm hooks:install   # run `pnpm check` automatically before every git push
 ```
+
+Hosted CI is not used (billing). `scripts/check.sh` is the pipeline; research tests need `engines/feynman` built and report SKIPPED when it is not.
 
 ---
 
@@ -44,7 +51,7 @@ node dist/adapters/mcp/server.js
   - `research.ts`: quick research (search + one LLM pass) + Feynman background dispatcher.
 - `src/wiki/`: Karpathy Agnostic LLM Wiki with `node:sqlite` vector search.
 - `src/adapters/mcp/`: Stdio MCP Server.
-- `src/adapters/schemas/`: Hermes / OpenAI function-calling JSON schemas.
+- `src/adapters/schemas/`: OpenAI function-calling JSON schemas.
 - `engines/`: Cloned upstream engines (Feynman, Web Acquisition, scraper MCPs).
 - `wiki/`: Default local Markdown vault.
 

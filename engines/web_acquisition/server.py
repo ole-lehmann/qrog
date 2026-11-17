@@ -13,7 +13,7 @@ mcp = FastMCP(
     instructions=(
         "Self-hosted web toolbox. Fast retrieval tools: web_search, web_crawl "
         "(scrape; supports page actions), web_map, web_crawl_start/web_batch_start + web_crawl_status (background "
-        "jobs), research_search, deep_search. research(question, mode='web') gives a short cited answer through Vane; "
+        "jobs), research_search, deep_search. research(question, mode='web') gives a short cited answer; "
         "deep_research_start/status/resume runs long staged research in Feynman. "
         "report through the same wiki tool used for web material. research_vault searches and saves reusable Feynman evidence. research modes extract and social, "
         "extract(urls, schema) uses the web agent. Results are public-web only by default. Cite deep_search blocks "
@@ -117,7 +117,7 @@ async def deep_research_start(topic: str, workflow: str = "deepresearch",
     subject. Poll with deep_research_status.
     profile selects source scale; tier selects light/full/dissertation stages. register, inference_depth, and
     domain_notes steer the report's voice, reasoning depth, and sourcing norms. Use research(mode="web") for a
-    quick answer through Vane; this tool runs long research in Feynman.
+    quick answer; this tool runs long research in Feynman.
     """
     from . import deepresearch
 

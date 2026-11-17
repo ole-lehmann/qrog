@@ -12,7 +12,7 @@
 //   - queries you searched once and abandoned carry no signal and are dropped.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 
 const LOG = process.env.PHROG_WEB_RUNLOG || join(homedir(), '.local/state/phrog-web/runs.jsonl');
 const WINDOW_MS = Number(process.env.BENCH_WINDOW_MS || 600_000);
@@ -61,6 +61,6 @@ const entries = [...corpus.entries()]
   .slice(0, MAX);
 
 const out = join(process.cwd(), 'bench/queries.history.json');
-writeFileSync(out, JSON.stringify({ generated_from: LOG, window_ms: WINDOW_MS, queries: entries }, null, 1));
+writeFileSync(out, JSON.stringify({ generated_from: basename(LOG), window_ms: WINDOW_MS, queries: entries }, null, 1));
 console.log('wrote ' + out + ' — ' + entries.length + ' queries derived from ' + recs.length + ' logged calls');
 console.log('avg accepted domains/query: ' + (entries.reduce((s, e) => s + e.expect.length, 0) / entries.length).toFixed(2));

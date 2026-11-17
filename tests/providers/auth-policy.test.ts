@@ -46,7 +46,7 @@ test('keys and extract are metered only for mutations', () => {
 test('client management is admin-only, in any encoding', () => {
   assert.equal(isAdminOnly('/api/clients', '/api/clients'), true);
   assert.equal(isAdminOnly('/api/%63lients', decodePath('/api/%63lients')), true);
-  assert.equal(isAdminOnly('/api/clients/hermes', '/api/clients/hermes'), true);
+  assert.equal(isAdminOnly('/api/clients/agent', '/api/clients/agent'), true);
   assert.equal(isAdminOnly('/api/search', '/api/search'), false);
 });
 

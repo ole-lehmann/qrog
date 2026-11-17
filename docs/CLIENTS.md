@@ -1,7 +1,7 @@
 # Client identity
 
 `/mcp` used to accept any request that could reach the port. Anything on the box — or on the VM bridge,
-since Hermes reaches it over `192.168.122.1` — could spend Builder credit, and the usage report could not
+since a VM guest can reach it over `192.168.122.1` — could spend Builder credit, and the usage report could not
 say who did it. Each caller now gets a token, which both gates the metered doors and stamps every run.
 
 ## Doors
@@ -66,7 +66,6 @@ The token goes in the harness's own config, not in this service:
 
 | harness | where |
 |---|---|
-| Hermes | `mcp_servers.phrog-web.headers.Authorization` in `~/.hermes/config.yaml` and the profile config |
 | Codex | `[mcp_servers.phrog-web.http_headers] Authorization` in its `config.toml` (snap: `~/snap/codex/<rev>/config.toml`) |
 | Claude Code | `mcpServers["phrog-web"].headers.Authorization` in `~/.claude.json` |
 | OpenCode | `mcp.servers.web.headers.Authorization` in `~/.config/opencode/opencode.json` |
@@ -80,7 +79,7 @@ literal string as if it were a credential.
 Every run record now carries `client`. `GET /api/usage` reports:
 
 ```
-by_client: [{client:"hermes",calls:2,errors:0,metered_sessions:0}, ...]
+by_client: [{client:"codex",calls:2,errors:0,metered_sessions:0}, ...]
 ```
 
 Three buckets are not names: `anonymous` (a call that carried no token), `admin` (a management call) and

@@ -172,7 +172,7 @@ CREATE INDEX annotations_item ON annotations(item_id);
 `,
   },
   {
-    // Jev scores, rendered post cards and the decisions agents (Hermes) make about posts. Self-contained: references only phase 1 tables.
+    // Jev scores, rendered post cards and the decisions agents make about posts. Self-contained: references only phase 1 tables.
     id: '004_jev_decisions',
     sql: `
 CREATE TABLE artifacts (

@@ -12,7 +12,7 @@
 1. **HTTP REST API** on `http://127.0.0.1:8890` (TinyFish-compatible contracts).
 2. **Streamable HTTP MCP** at `http://127.0.0.1:<port>/mcp` (stateless, one server per request; Claude Code `--transport http`). Tools come from `createMcpServer()` in `src/adapters/mcp/server.ts`.
 2b. **Stdio MCP Server** via `node dist/adapters/mcp/server.js` (for Claude Code, Codex, DSH, Cursor).
-3. **Hermes Tool Definitions** via `src/adapters/schemas/hermes-tools.json` (OpenAI function-calling format).
+3. **Function-calling schemas** via `src/adapters/schemas/tool-schemas.json` (OpenAI function-calling format).
 
 ---
 
@@ -83,7 +83,7 @@ curl -X POST http://127.0.0.1:8890/api/fetch \
 ```
 
 ### F. Quick Research (`POST /api/research` with `mode: "quick"`)
-Fast 3–5 second answer synthesis via Vane engine (`http://127.0.0.1:3000`). Supports `domain: "web"` or `domain: "academic"` (which queries arXiv/PubMed).
+Fast answer synthesis: our own search plus one LLM pass (no separate research service). Supports `domain: "web"` or `domain: "academic"` (which queries arXiv/PubMed).
 ```bash
 # Quick general synthesis:
 curl -X POST http://127.0.0.1:8890/api/research \
@@ -154,18 +154,46 @@ pnpm dev         # Live reload via tsx watch
 node dist/adapters/mcp/server.js
 ```
 
+### Verification & CI (local, no hosted runner)
+GitHub-hosted Actions is not usable (billing), so CI is a script that runs on your machine. It is the whole pipeline: `scripts/check.sh`.
+
+```bash
+pnpm check           # full: typecheck, tests, python, json, hygiene
+pnpm check:fast      # same without the test suites
+pnpm hooks:install   # once per clone: runs `pnpm check` before every git push
+git push --no-verify # emergency bypass only
+```
+
+| Step | What it runs | Fails when |
+|---|---|---|
+| typecheck | `tsc --noEmit` | any type error |
+| python compile | `py_compile` on `engines/web_acquisition/*.py` and `engines/jev_run.py` | a syntax error |
+| json validity | `config.json`, `package.json`, `tsconfig.json`, `src/adapters/schemas/*.json` | invalid JSON |
+| hygiene | `git grep` for tokens, private keys, the private VPS hostname, `/home/<user>/` paths; tracked `.bak`/`.orig`/`.pyc`/`.env` files | any match (vendored engines, `bench/fixtures`, `docs/`, `deploy/` are excluded) |
+| unit tests | `pnpm test`: `tests/providers`, `tests/personalization`, `tests/wiki` (`*.test.ts`) | any failing test |
+| research tests | `tests/research/*.test.mjs` | any failing test, or **SKIPPED** (loudly) when `engines/feynman/dist` is not built |
+
+Things to know:
+- The hook is per clone: `core.hooksPath` is local git config, so a fresh clone must run `pnpm hooks:install`. Nothing enforces it server-side, so a push with `--no-verify` or from a machine without the hook is unchecked.
+- The research tests spawn the embedded Feynman engine and only run once `engines/feynman` is built. A "check passed" with a SKIPPED line means those were not exercised.
+- Add a check by adding a function and a `step "name" fn` line in `scripts/check.sh`; a failing step makes the script exit 1 and names it at the end.
+- Not covered: lint or format (no ESLint/Prettier config exists), the Fastify gateway at runtime, and any deployment. `/health` proves health only; see `CLAUDE.md` section 4 before claiming a deploy.
+
+Hosted alternatives, if a shared signal on PRs is wanted again (each needs an account or machine from the owner):
+1. **Self-hosted GitHub Actions runner** on the VPS: free, because billing applies only to GitHub-hosted runners. Register the runner, then add a workflow with `runs-on: self-hosted` that runs `bash scripts/check.sh`. Do not add the workflow before the runner exists; it would sit pending on every PR.
+2. **GitLab or Codeberg CI** on a mirror of the repo, running the same script.
+
 ---
 
 ## 6. Embedded Engines Overview
 All engines are vendored under `engines/` with zero VPS-specific symlinks:
 - `engines/feynman/`: Cloned from `companion-inc/feynman` (Pi-based multi-workflow research agent).
-- `engines/vane/`: Cloned from `ItzCrazyKns/Vane` (Perplexica AI answer engine).
 - `engines/web_acquisition/`: Extracted Crawl4AI, Trafilatura, and site-crawling client libraries.
 
 ---
 
 ## 7. Next Work (Phase 2)
-1. **Agent Browser Module (`src/browser/`)**: not started; the directory is a placeholder. Implement local cookie and `storageState.json` profile manager so external agents (Hermes / Playwright) can launch pre-authenticated browser sessions without Google accounts.
+1. **Agent Browser Module (`src/browser/`)**: not started; the directory is a placeholder. Implement local cookie and `storageState.json` profile manager so external agents (Playwright and others) can launch pre-authenticated browser sessions without Google accounts.
 
 The systemd service item that used to live here is done: `deploy/units/phrog-web.service` is installed at `~/.config/systemd/user/` and runs the gateway from this checkout.
 

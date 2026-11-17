@@ -1,7 +1,7 @@
-"""MCP bridge to the Hermes `webagent` profile A2A endpoint (Hermes VM, since 2026-10-05; was ZeroClaw).
+"""MCP bridge to the web agent's A2A endpoint.
 
-One tool, ``research(question)``: POST an A2A ``message/send`` to the agent that
-runs in the Hermes VM on phrogvps, so the searching, crawling and reading happen there and the
+One tool, ``research(question)``: POST an A2A ``message/send`` to the web agent service,
+so the searching, crawling and reading happen there and the
 caller only sees the answer. No ``contextId`` is ever sent, so each call is a
 fresh one-shot run: the agent has no memory of the previous question.
 """
@@ -145,7 +145,7 @@ class WebAgentClient:
 mcp = FastMCP(
     "web-agent",
     instructions=(
-        "Use research(question, mode='web') for a quick cited answer through the existing Vane backend. "
+        "Use research(question, mode='web') for a quick cited answer from the web agent. "
         "Use deep_research_start/status for long, staged Feynman research. The extract and social modes "
         "remain available through the web agent. For many known URLs with the same extraction per page, "
         "use parse_pages to batch the reads."
@@ -156,16 +156,12 @@ _client = WebAgentClient()
 
 @mcp.tool()
 async def research(question: str, mode: str = "web") -> dict[str, Any]:
-    """Answer a quick web question through Vane, or use the web agent's extract/social modes.
+    """Answer a quick web question, or use the web agent's extract/social modes.
 
-    mode: web (default, short cited answer through Vane) | extract (read URLs, return the requested
+    mode: web (default, short cited answer) | extract (read URLs, return the requested
     fields as JSON) | social (Reddit, Lemmy, Mastodon, YouTube). Use deep_research_start for a long report.
     """
-    if mode == "web":
-        from web_acquisition import vane
-
-        return await vane.research(question)
-    if mode not in {"extract", "social"}:
+    if mode not in {"web", "extract", "social"}:
         raise ValueError("mode must be web, extract, or social")
     from web_acquisition import deep_agent  # heavy imports only when used
 

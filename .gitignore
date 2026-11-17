@@ -46,7 +46,8 @@ data/
 .opencode/
 .omp/
 .pi/
-.hermes/
 .dsh/
 .agents/
-config.json.bak-*
+# upstream projects cloned for reading only, never part of the service
+references/
+*.bak-*

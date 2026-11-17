@@ -4,7 +4,7 @@
  * One JSON file per site at ~/.config/phrog-web/profiles/<site>.json, mode 0600, holding the
  * cookie set exported from the persistent Chromium profile. Fetching a URL with a jar injects
  * those cookies into a real page session (see cdp.ts), so a logged-in page can be read without
- * anyone pasting a password into a service that cannot read the Hermes vault anyway.
+ * anyone pasting a password into a service that cannot read a password vault anyway.
  *
  * Deliberately per-site: no profile bleed, one site's cookies can be revoked without touching
  * another, and every jar's age and expiry is visible from GET /api/profiles.
