@@ -1,4 +1,4 @@
-# Qrog
+# Qrog 🐸
 
 ## The autonomous post-quantum AI security agent.
 
