@@ -1,83 +1,83 @@
-# 🐸 Phrog
+# Qrog
 
-## The autonomous AI agent for PHP.
+## The autonomous post-quantum AI security agent.
 
-It doesn't just write PHP. It tests, debugs, fixes, and verifies it.
+It doesn't just scan for bugs. It detects, patches, hardens, and verifies your codebase against classical exploits and quantum-era threats.
 
-Phrog is an AI-powered coding agent designed to work directly inside PHP codebases. Give it a task, a bug report, or a failing test, and Phrog explores the repository, plans a solution, modifies the necessary files, runs verification tools, and iterates on its changes.
+Qrog is an AI-powered autonomous security agent designed to work directly inside your repositories. Give it a codebase, a CVE report, or an encryption audit target, and Qrog maps the attack surface, plans cryptographic and security remediations, patches vulnerabilities, runs exploit simulations, and iterates until every check passes.
 
-From legacy PHP applications to modern Laravel backends, Phrog is built to turn natural-language instructions into working, verifiable code.
+From legacy web applications to high-throughput distributed backends, Qrog is built to turn natural-language security directives into hardened, verifiable, quantum-resistant code.
 
 ```text
-PHROG // AUTONOMOUS PHP ENGINE
+QROG // AUTONOMOUS POST-QUANTUM SECURITY ENGINE
 
-[ TASK RECEIVED ]
-       |
-       v
-[ EXPLORE THE SWAMP ]
-       |
-       v
-[ UNDERSTAND THE CODE ]
-       |
-       v
-[ PLAN THE CHANGES ]
-       |
-       v
-[ WRITE PHP ]
-       |
-       v
-[ RUN TESTS & LINT ]
-       |
-       v
-  Tests pass?
-   /       \
-  YES       NO
-   |         |
-   v         v
-[ VERIFY ] [ DEBUG & RETRY ]
-   |
-   v
-[ PRESENT DIFF ]
+[ SECURITY TARGET RECEIVED ]
+             |
+             v
+[ SCAN THE QUANTUM SWAMP ]
+             |
+             v
+[ MAP ATTACK SURFACE & CRYPTO ]
+             |
+             v
+[ PLAN SECURITY PATCHES ]
+             |
+             v
+[ HARDEN & UPGRADE TO PQC ]
+             |
+             v
+[ SIMULATE EXPLOITS & VERIFY ]
+             |
+             v
+    All checks pass?
+      /          \
+    YES           NO
+     |             |
+     v             v
+[ VERIFY ]  [ REMEDIATE & RETRY ]
+     |
+     v
+[ PRESENT SECURITY DIFF ]
 ```
 
 ---
 
-## 🧠 The Phrog Agent
+## 🧠 The Qrog Agent
 
-Phrog is organized around a tool-using AI agent with a verification-oriented execution cycle.
+Qrog is organized around a tool-using autonomous AI security agent with a verification-oriented defense cycle.
 
-### 1. Swamp Scanner
+### 1. Quantum Swamp Scanner
 
-Before changing code, Phrog investigates its environment.
+Before modifying any code, Qrog performs a deep cryptographic and vulnerability reconnaissance of its environment.
 
 It can inspect:
-* Project files and directory structure
-* `composer.json` and dependency configuration
-* Routes, controllers, models, and middleware
-* Existing tests and application entry points
-* PHP version requirements and framework conventions
-* Git status and existing uncommitted changes
+- Source files, ASTs, and dependency lockfiles (`package-lock.json`, `Cargo.lock`, `composer.lock`, `go.sum`)
+- Vulnerable elliptic-curve and RSA primitives (Ed25519, ECDSA, X25519, RSA-2048) susceptible to Shor's algorithm
+- Injection vectors, broken authentication flows, SSRF, XSS, and memory-safety flaws
+- Secrets, hardcoded keys, TLS configurations, and API gateway policies
+- Existing security test suites and CI/CD enforcement pipelines
+- Git history and uncommitted changes for accidental secret exposure
 
-The objective is to understand the project before touching it.
+The objective is to understand every attack vector and cryptographic dependency before touching the codebase.
 
-### 2. Task Planner
+### 2. Remediation & PQC Migration Planner
 
-Phrog converts a natural-language request into an actionable plan.
+Qrog converts a natural-language security directive or vulnerability alert into a deterministic hardening plan.
 
 Example:
-> Add rate limiting to the public API endpoints and write tests for the new behavior.
+> Audit all authentication endpoints for zero-day injection vectors and migrate legacy RSA/ECDSA JWT signing to NIST ML-DSA-65 post-quantum signatures.
 
-The agent identifies the relevant middleware, routes, configuration, and test files before implementing the changes.
+The agent identifies the affected auth middleware, key management modules, dependencies, and integration tests before applying patches.
 
 ---
 
-## ⚡ Reliability & Blackout Prevention
+## ⚡ Zero-Day Defense & Breach Prevention
 
-When deployed in high-traffic production environments or mission-critical systems, Phrog includes built-in safeguards to prevent service disruptions and system blackouts:
+When deployed in production CI/CD pipelines or mission-critical infrastructure, Qrog includes built-in safeguards to prevent hacks, "harvest now, decrypt later" attacks, and service disruptions:
 
-* **Circuit Breaker Integration:** Automatically detects cascading database failures or third-party API outages and halts runaway agent retry loops.
-* **Safe-Zone Resource Guardrails:** Limits memory spikes and CPU throttling during intensive autonomous refactoring tasks or large-scale test suite executions.
-* **Pre-Flight Traffic Impact Analysis:** Validates changes against staging configurations to ensure that heavy background jobs or automated code rollouts never starve production web workers.
+- **Harvest-Now-Decrypt-Later (HNDL) Shield:** Automatically flags and upgrades classical key exchanges and asymmetric signatures to NIST-standardized post-quantum primitives (**ML-KEM-1024**, **ML-DSA-65**, **SLH-DSA**).
+- **Autonomous Exploit Sandboxing:** Synthesizes proof-of-concept exploit payloads inside an isolated sandbox to verify that patched vulnerabilities are completely neutralized before opening a pull request.
+- **Zero-Regression Cryptographic Guardrails:** Ensures hybrid backwards-compatibility and validates latency/payload budgets so security hardening never breaks live client traffic.
 
 ---
 
@@ -85,52 +85,52 @@ When deployed in high-traffic production environments or mission-critical system
 
 ### Installation
 
-Install Phrog globally or as a dependency in your PHP project via Composer:
+Install Qrog globally or as a security dev-dependency in your project:
 
 ```bash
-composer require --dev phrog/phrog-agent
+npm install --save-dev @qrog/security-agent
 ```
 
 ### Configuration
 
-Initialize the configuration file in your project root:
+Initialize the security policy configuration file in your project root:
 
 ```bash
-vendor/bin/phrog init
+npx qrog init
 ```
 
-This creates a `phrog.yaml` configuration file where you can specify your preferred AI model, API keys, test runner commands, and custom linter rules.
+This creates a `qrog.yaml` configuration file where you can specify your target NIST PQC security level, AI model provider, exploit test runners, and automated PR gating rules.
 
 ---
 
 ## 💻 Usage
 
-Run Phrog directly from your terminal by passing a task description in natural language:
+Run Qrog directly from your terminal by passing a security audit or hardening directive in natural language:
 
 ```bash
-vendor/bin/phrog run "Fix the pagination bug on the user dashboard controller and add a feature test for it."
+npx qrog harden "Eliminate SQL injection vectors in the billing API and upgrade TLS/key-exchange modules to hybrid X25519+ML-KEM-1024."
 ```
 
 ### Common Commands
 
-* **`phrog run "<task>"`**: Executes a full autonomous coding, testing, and debugging cycle.
-* **`phrog plan "<task>"`**: Generates and displays the execution plan without modifying any code.
-* **`phrog test`**: Runs the project's test suite and verifies environment compatibility.
+- **`qrog harden "<directive>"`**: Executes a full autonomous vulnerability scan, PQC upgrade, exploit test, and verification cycle.
+- **`qrog audit`**: Scans the repository for CVEs, exposed secrets, and quantum-vulnerable cryptography without modifying files.
+- **`qrog verify`**: Runs simulated attack suites and cryptographic compliance checks against current patches.
 
 ---
 
 ## ⚙️ How It Works Under the Hood
 
-1. **Context Gathering:** Phrog indexes relevant parts of your codebase to feed into its system prompt context window.
-2. **Safe Sandbox Execution:** All file writes and terminal commands are executed securely with automatic rollback capabilities if critical linter or syntax errors occur.
-3. **Iterative Feedback Loop:** If PHPUnit, Pest, or PHPStan reports a failure, Phrog automatically reads the stack trace, adjusts the code, and re-runs the checks until everything passes cleanly.
+1. **Threat & Crypto Indexing:** Qrog builds a semantic dependency and data-flow graph of your codebase to trace untrusted user inputs and weak cryptographic primitives.
+2. **Isolated Sandbox Execution:** All code patches and simulated exploit tests execute inside a locked-down sandbox with instant rollback if builds or invariants fail.
+3. **Adversarial Verification Loop:** If static analyzers, fuzzers, or exploit tests detect a bypass, Qrog analyzes the failure trace, tightens the patch, and re-runs verification until the attack surface is sealed.
 
 ---
 
 ## 👥 Authors
 
-* **Max Marchione** — [@maxmarchione](https://github.com/maxmarchione)
-* **Ole Lehmann** — [@Ole-Lehmann](https://github.com/Ole-Lehmann)
+- **Max Marchione** — [@maxmarchione](https://github.com/maxmarchione)
+- **Ole Lehmann** — [@Ole-Lehmann](https://github.com/Ole-Lehmann)
 
 ---
 
