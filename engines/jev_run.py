@@ -39,7 +39,7 @@ def hard_reload(agent, page):
 
 req = json.load(sys.stdin)
 deadline = time.monotonic() + float(req.get("max_seconds", 90))
-steps, last, page, seen = [], None, {}, 0
+steps, last, page, seen = [], None, {}, 1
 try:
     with open_agent(req["url"], req["goal"]) as agent:
         for state in agent.run():
